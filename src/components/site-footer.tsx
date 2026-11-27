@@ -48,21 +48,21 @@ export function SiteFooter({
   })
 
   return (
-    <footer className="ship-footer" data-site-footer>
+    <footer className="bg-muted text-muted-foreground" data-site-footer>
       <div className="mx-auto w-full max-w-[1180px] px-6 py-10 sm:py-12">
         {toolGroups.length > 0 ? (
           <div
-            className="grid gap-x-10 gap-y-9 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid gap-x-10 gap-y-9 pb-12 sm:grid-cols-2 lg:grid-cols-4"
             data-footer-tool-directory
           >
             {toolGroups.map((group) => (
               <section key={group.id}>
-                <h2 className="text-sm font-semibold text-slate-100">{group.title}</h2>
+                <h2 className="text-sm font-semibold text-foreground">{group.title}</h2>
                 <ul className="mt-4 space-y-3 text-sm">
                   {group.tools.map((tool) => (
                     <li key={tool.id}>
                       <a
-                        className="text-slate-400 transition-colors hover:text-white focus-visible:text-white"
+                        className="transition-colors hover:text-foreground focus-visible:text-foreground"
                         href={tool.href}
                       >
                         {tool.label}
@@ -73,10 +73,10 @@ export function SiteFooter({
 
                 {group.viewMore ? (
                   <a
-                    className="mt-4 inline-flex text-sm font-semibold text-emerald-300 transition-colors hover:text-emerald-200"
+                    className="mt-4 inline-flex text-sm font-semibold text-primary transition-colors hover:text-muted-foreground"
                     href={group.viewMore.href}
                   >
-                    {group.viewMore.label} →
+                    {group.viewMore.label}
                   </a>
                 ) : null}
               </section>
@@ -84,19 +84,15 @@ export function SiteFooter({
           </div>
         ) : null}
 
-        <div
-          className={`flex flex-col gap-5 text-sm sm:flex-row sm:items-center sm:justify-between ${
-            toolGroups.length > 0 ? 'pt-8' : ''
-          }`}
-        >
-          <p className="m-0 text-slate-400">
+        <div className="flex flex-col gap-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p className="m-0">
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3" data-footer-secondary-links>
             {[...standardSecondaryLinks, ...customLinks].map((link) => (
               <a
-                className="text-slate-400 transition-colors hover:text-white focus-visible:text-white"
+                className="transition-colors hover:text-foreground focus-visible:text-foreground"
                 href={link.href}
                 key={link.id}
               >

@@ -40,7 +40,7 @@ function TextLengthChecker() {
   return (
     <section
       aria-labelledby={headingId}
-      className="mx-auto max-w-3xl rounded-2xl border bg-card p-4 shadow-sm"
+      className="mx-auto max-w-3xl rounded-2xl bg-muted p-5 sm:p-6"
       data-reference-tool
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
@@ -60,7 +60,7 @@ function TextLengthChecker() {
       <Field className="mt-2">
         <FieldLabel htmlFor={textId}>Text</FieldLabel>
         <textarea
-          className="min-h-20 w-full resize-y rounded-lg border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-h-20 w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
           id={textId}
           onChange={(event) => setText(event.target.value)}
           placeholder="Type or paste text here"

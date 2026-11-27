@@ -24,16 +24,18 @@ export function HelpfulGuidance({
           ) : null}
 
           {block.items?.length ? (
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
               {block.items.map((item) => (
-                <article className="rounded-xl border bg-card p-4" key={item.title}>
+                <article key={item.title}>
                   {item.label ? (
                     <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                       {item.label}
                     </p>
                   ) : null}
-                  <h3 className={item.label ? 'mt-2 font-medium' : 'font-medium'}>{item.title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                  <h3 className={item.label ? 'mt-2 font-semibold' : 'font-semibold'}>
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 leading-7 text-muted-foreground">{item.description}</p>
                 </article>
               ))}
             </div>

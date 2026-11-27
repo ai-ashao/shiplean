@@ -77,21 +77,21 @@ export function ToolLandingPage({
           ) : null}
 
           <h1
-            className="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
+            className="mt-2 text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
             data-tool-title
           >
             {config.hero.title}
           </h1>
 
           <p
-            className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-6 text-muted-foreground sm:text-base"
+            className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground"
             data-tool-description
           >
             {config.hero.description}
           </p>
         </div>
 
-        <div className="mt-4 scroll-mt-20" data-tool-primary-region>
+        <div className="mt-5 scroll-mt-20" data-tool-primary-region>
           {tool}
         </div>
 
@@ -115,16 +115,16 @@ export function ToolLandingPage({
       {related.length > 0 && config.relatedTools ? (
         <section className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6" data-related-tools>
           <h2 className="text-xl font-semibold tracking-tight">{config.relatedTools.title}</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <a
-                className="rounded-xl border bg-card p-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-2xl bg-muted p-5 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6"
                 href={item.href}
                 key={item.id}
               >
                 <h3 className="font-medium">{item.label}</h3>
                 {item.description ? (
-                  <p className="mt-1 text-sm leading-5 text-muted-foreground">{item.description}</p>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
                 ) : null}
               </a>
             ))}
@@ -139,15 +139,15 @@ export function ToolLandingPage({
       <HelpfulGuidance blocks={config.helpfulGuidance} />
 
       {config.faq?.items.length ? (
-        <section className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">{config.faq.title}</h2>
-          <div className="mt-5 divide-y rounded-xl border">
+        <section className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+          <h2 className="text-center text-2xl font-semibold tracking-tight">{config.faq.title}</h2>
+          <div className="mt-5 space-y-2">
             {config.faq.items.map((item) => (
-              <details className="group px-4 py-4 sm:px-5" key={item.question}>
-                <summary className="cursor-pointer list-none pr-8 font-medium">
-                  {item.question}
-                </summary>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.answer}</p>
+              <details key={item.question}>
+                <summary className="faq-question">{item.question}</summary>
+                <p className="max-w-3xl px-3 pt-2 pb-3 leading-7 text-muted-foreground">
+                  {item.answer}
+                </p>
               </details>
             ))}
           </div>
@@ -167,7 +167,7 @@ export function ToolLandingPage({
 
       {config.bottomAction ? (
         <section className="mx-auto w-full max-w-5xl px-4 pt-8 sm:px-6">
-          <div className="rounded-2xl border bg-muted/30 px-5 py-7 text-center sm:px-8">
+          <div className="rounded-2xl bg-muted/50 px-5 py-7 text-center sm:px-8">
             <h2 className="text-2xl font-semibold tracking-tight">{config.bottomAction.title}</h2>
             {config.bottomAction.description ? (
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -200,11 +200,11 @@ function CapabilitySection({
   return (
     <section className="mx-auto w-full max-w-5xl px-4 py-9 sm:px-6" data-tool-capabilities>
       <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {section.items.map((item) => (
-          <article className="rounded-xl border bg-card p-4" key={item.id}>
-            <h3 className="font-medium">{item.title}</h3>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
+          <article key={item.id}>
+            <h3 className="font-semibold">{item.title}</h3>
+            <p className="mt-2 leading-7 text-muted-foreground">{item.description}</p>
           </article>
         ))}
       </div>
@@ -237,16 +237,16 @@ function ItemSection({
   return (
     <section className="mx-auto w-full max-w-5xl px-4 py-9 sm:px-6">
       <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => (
-          <div className="rounded-xl border bg-card p-4" key={item.title}>
+          <div key={item.title}>
             {numbered ? (
               <p className="font-mono text-xs font-semibold text-muted-foreground">
                 {String(index + 1).padStart(2, '0')}
               </p>
             ) : null}
-            <h3 className={numbered ? 'mt-2 font-medium' : 'font-medium'}>{item.title}</h3>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
+            <h3 className={numbered ? 'mt-2 font-semibold' : 'font-semibold'}>{item.title}</h3>
+            <p className="mt-2 leading-7 text-muted-foreground">{item.description}</p>
           </div>
         ))}
       </div>

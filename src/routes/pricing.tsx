@@ -49,20 +49,17 @@ const teamFeatures = [
 function PricingPage() {
   return (
     <section className="mx-auto max-w-[1180px] px-4 py-10 sm:px-6 sm:py-16">
-      <header className="max-w-3xl">
-        <Badge variant="outline" className="font-mono text-[10px] uppercase tracking-widest">
-          SaaS pricing starter
-        </Badge>
-        <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+      <header className="mx-auto max-w-3xl text-center">
+        <h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
           Replace these example plans with the economics of your product.
         </h1>
-        <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+        <p className="mx-auto mt-5 max-w-2xl text-pretty leading-7 text-muted-foreground">
           This page is part of the product template. It no longer contains ShipLean vendor pricing.
           Define the real plans, entitlements, billing provider, and upgrade path before launch.
         </p>
       </header>
 
-      <div className="mt-10 grid gap-3 lg:grid-cols-3">
+      <div className="mt-10 grid gap-5 lg:grid-cols-3">
         <PriceCard name="Free" price="$0" note="example starter tier" features={freeFeatures}>
           {sandboxUiAvailable && productSurfaceEnabled('app') ? (
             <Button asChild variant="outline" className="w-full">
@@ -118,7 +115,7 @@ function PriceCard({
   children: ReactNode
 }>) {
   return (
-    <Card className={featured ? 'relative border-primary/40 bg-card shadow-none' : 'shadow-none'}>
+    <Card className={featured ? 'relative bg-accent shadow-none' : 'bg-muted/50 shadow-none'}>
       {featured ? <Badge className="absolute -top-3 left-6">Example default</Badge> : null}
       <CardHeader>
         <CardDescription>{name}</CardDescription>

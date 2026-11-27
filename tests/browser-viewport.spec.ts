@@ -33,6 +33,47 @@ async function expectInsideViewport(locator: Locator, viewportHeight: number) {
 }
 
 for (const viewport of viewports) {
+  test(`globe switches between translated pages at ${viewport.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height })
+    await page.goto('/')
+
+    const trigger = page.getByRole('button', { name: 'Language switcher' })
+    const choices = page.getByRole('navigation', { name: 'Language switcher' })
+    await expect(choices).toBeHidden()
+    await trigger.focus()
+    await trigger.press('Enter')
+    await expectInsideViewport(choices, viewport.height)
+    const panel = await choices.boundingBox()
+    expect(panel?.x).toBeGreaterThanOrEqual(0)
+    expect(panel ? panel.x + panel.width : Infinity).toBeLessThanOrEqual(viewport.width)
+    await expect(choices.locator('[aria-current="true"]')).toHaveText('English')
+
+    const chinese = choices.getByRole('link', { name: '简体中文' })
+    await expect(chinese).toHaveAttribute('hreflang', 'zh-CN')
+    await page.keyboard.press('Tab')
+    await expect(chinese).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(choices).toBeHidden()
+    await expect(trigger).toBeFocused()
+
+    await trigger.click()
+    await page.getByRole('heading', { level: 1 }).click()
+    await expect(choices).toBeHidden()
+    await trigger.click()
+    await chinese.click()
+    await expect(page).toHaveURL('/zh')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
+
+    await page.getByRole('button', { name: '语言切换' }).click()
+    const chineseChoices = page.getByRole('navigation', { name: '语言切换' })
+    await expect(chineseChoices.locator('[aria-current="true"]')).toHaveText('简体中文')
+    await chineseChoices.getByRole('link', { name: 'English' }).click()
+    await expect(page).toHaveURL('/')
+
+    await page.goto('/tool-reference')
+    await expect(page.getByRole('button', { name: 'Language switcher' })).toHaveCount(0)
+  })
+
   test(`active product homepage at ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height })
     await page.goto('/')

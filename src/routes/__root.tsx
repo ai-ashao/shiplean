@@ -5,13 +5,13 @@ import {
   Scripts,
   useRouterState,
 } from '@tanstack/react-router'
-import { ChevronDown, Globe2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { SiteFooter } from '@/components/site-footer'
+import { SiteLanguageSwitcher } from '@/components/site-language-switcher'
 import { Button } from '@/components/ui/button'
 import { type Locale, localeConfig, localeFromPathname } from '@/i18n/config'
 import { shellMessages } from '@/i18n/messages'
-import { localeAlternatesForPath, localizedPathOrDefault } from '@/i18n/routes'
+import { localizedPathOrDefault } from '@/i18n/routes'
 import { publicEnv } from '@/lib/config/env'
 import { productConfig, surfaceModeForPath } from '@/lib/product-config'
 import { site } from '@/lib/site'
@@ -44,7 +44,6 @@ function RootComponent() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const locale = localeFromPathname(pathname)
   const copy = shellMessages[locale]
-  const localeAlternates = localeAlternatesForPath(pathname)
   const surfaceMode = surfaceModeForPath(pathname)
   const navigation = siteNavigationForMode(surfaceMode)
 
@@ -75,31 +74,12 @@ function RootComponent() {
             ))}
           </nav>
           <div className="ship-header-actions">
-            <nav className="ship-language-menu" aria-label={copy.languageSwitcher}>
-              <Globe2 aria-hidden="true" />
-              <span className="ship-language-current">{localeConfig[locale].label}</span>
-              {localeAlternates.length > 0 && <ChevronDown aria-hidden="true" />}
-              {localeAlternates.map((alternate) => (
-                <a
-                  aria-label={
-                    locale === 'zh-CN' ? `切换到${alternate.label}` : `Switch to ${alternate.label}`
-                  }
-                  className="locale-switch"
-                  data-locale-switch
-                  href={alternate.path}
-                  hrefLang={alternate.locale}
-                  key={alternate.locale}
-                  lang={alternate.locale}
-                >
-                  {alternate.shortLabel}
-                </a>
-              ))}
-            </nav>
             {headerCta?.label && headerCta.href ? (
               <Button asChild size="sm" data-header-cta>
                 <a href={headerCta.href}>{headerCta.label}</a>
               </Button>
             ) : null}
+            <SiteLanguageSwitcher locale={locale} pathname={pathname} />
           </div>
         </div>
       </header>

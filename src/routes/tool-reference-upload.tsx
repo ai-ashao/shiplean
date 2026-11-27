@@ -26,10 +26,10 @@ function UploadReferenceTool() {
   return (
     <section
       aria-label="Image upload reference"
-      className="mx-auto flex min-h-[220px] max-w-3xl flex-col items-center justify-center rounded-2xl border border-dashed bg-card px-5 py-5 text-center shadow-sm"
+      className="mx-auto flex min-h-[220px] max-w-3xl flex-col items-center justify-center rounded-2xl border border-input border-dashed bg-muted px-5 py-5 text-center"
       data-reference-upload-tool
     >
-      <span className="grid size-10 place-items-center rounded-xl bg-muted">
+      <span className="grid size-10 place-items-center rounded-xl bg-secondary">
         <ImageUp aria-hidden="true" className="size-5" />
       </span>
       <h2 className="mt-3 text-base font-semibold">Drop images here</h2>
