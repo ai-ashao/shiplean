@@ -1,4 +1,4 @@
-export const legalTemplateVersion = '0.2' as const
+export const legalTemplateVersion = '0.3' as const
 
 export type LegalReviewStatus = 'starter' | 'reviewed'
 
@@ -147,46 +147,44 @@ export function isLegalProfileLaunchReady(profile: LegalProfile): boolean {
 }
 
 function buildPrivacyDocument(profile: LegalProfile): LegalDocument {
-  const analyticsParagraph = profile.features.analytics
-    ? `${profile.features.analytics.name} is loaded only after you choose to allow analytics and is used for ${profile.features.analytics.purpose}. Analytics is not required to use the tools.`
-    : 'Optional analytics is not currently enabled.'
+  const { analytics } = profile.features
   const providers = uniqueProviders([
     ...profile.privacy.serviceProviders,
-    ...(profile.features.analytics ? [profile.features.analytics] : []),
+    ...(analytics ? [analytics] : []),
   ])
 
   return {
     kind: 'privacy',
     title: 'Privacy Policy',
-    description: `How ${profile.productName} handles local tool inputs, basic site data, analytics choices, and support messages.`,
+    description: `How ${profile.productName} handles your data.`,
     sections: [
       {
         id: 'local-processing',
-        title: '1. Local processing',
+        title: 'Your files and inputs',
         paragraphs: [profile.privacy.localProcessing],
       },
       {
         id: 'site-data',
-        title: '2. Site data and analytics',
-        paragraphs: [profile.privacy.technicalData, analyticsParagraph],
-        ...(profile.privacy.browserStorage.length > 0
-          ? { items: profile.privacy.browserStorage }
-          : {}),
+        title: 'Site data',
+        paragraphs: [profile.privacy.technicalData, ...profile.privacy.browserStorage],
       },
       {
         id: 'third-parties',
-        title: '3. Third-party services',
+        title: 'Service providers',
         paragraphs: [
-          'Hosting, security, and analytics providers may process limited technical information under their own terms. The site does not sell tool inputs or use them for model training.',
+          analytics
+            ? 'Analytics runs only with your consent. You can change your choice below.'
+            : 'Analytics is off on this site.',
         ],
-        items: providers.map((provider) => `${provider.name}: ${provider.purpose}`),
+        ...(providers.length
+          ? { items: providers.map(({ name, purpose }) => `${name} (${purpose})`) }
+          : {}),
       },
       {
         id: 'choices-contact',
-        title: '4. Your choices and contact',
+        title: 'Privacy requests',
         paragraphs: [
-          'You can change optional analytics consent using the control on this page or clear locally stored preferences in your browser.',
-          `This policy may be updated as the site changes. For privacy questions, email ${profile.contactEmail}.`,
+          'Use the email above for privacy questions or deletion requests. We use the details you send to respond.',
         ],
       },
     ],
@@ -197,37 +195,34 @@ function buildTermsDocument(profile: LegalProfile): LegalDocument {
   return {
     kind: 'terms',
     title: 'Terms of Service',
-    description: `Simple terms for using the free browser-based tools available on ${profile.productName}.`,
+    description: `Rules for using ${profile.productName}’s free browser tools.`,
     sections: [
       {
         id: 'permitted-use',
-        title: '1. Permitted use',
+        title: 'Using the tools',
         paragraphs: [
-          'You may use the tools for lawful personal or commercial work. You are responsible for having the rights and permissions required for any files or information you process.',
-          'Do not disrupt, overload, probe, bypass security, distribute harmful material, or use the site to violate applicable law or another person’s rights.',
+          'You may use the tools for lawful personal or commercial work. Only process material you have permission to use. Do not disrupt the site, test or bypass its security, spread harmful content or violate others’ rights.',
         ],
       },
       {
         id: 'files-results',
-        title: '2. Your files and results',
+        title: 'Files and results',
         paragraphs: [
-          'Your files and generated results remain yours. Review results before relying on or sharing them, and keep original or backup copies of important files.',
+          'Your files and results remain yours. Keep backups and check results before using or sharing them.',
         ],
       },
       {
         id: 'availability',
-        title: '3. Availability and limitations',
+        title: 'Availability',
         paragraphs: [
-          'The site and tools are provided as available and may change, be limited, or be removed. A particular browser, format, or input may not always produce the same result.',
-          'To the extent permitted by law, no guarantee is made that the service will be uninterrupted, error-free, or suitable for a particular purpose. Rights that cannot lawfully be limited remain unaffected.',
+          'Tools may change or become unavailable. We cannot guarantee uninterrupted service, accurate results or suitability for a particular purpose. Your statutory rights are unaffected.',
         ],
       },
       {
         id: 'changes-contact',
-        title: '4. Changes and contact',
+        title: 'Changes and questions',
         paragraphs: [
-          'These terms may be updated as the site changes. The updated date on this page identifies the current version.',
-          `Questions about these terms may be sent to ${profile.contactEmail}.`,
+          'We post changes here with an updated date. For questions, use the email above.',
         ],
       },
     ],

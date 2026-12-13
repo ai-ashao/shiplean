@@ -6,7 +6,7 @@ const starterFallbackSiteUrl = 'https://starter.invalid'
 const analytics = publicEnv.ga4Id
   ? {
       name: 'Google Analytics 4',
-      purpose: 'aggregated product usage measurement',
+      purpose: 'measuring overall tool usage',
     }
   : false
 
@@ -19,20 +19,22 @@ export const legalProfile = defineLegalProfile({
   contactEmail: defaultSupportEmailForSite(site.url, {
     fallbackSiteUrl: starterFallbackSiteUrl,
   }),
-  lastUpdated: '2026-09-22',
+  lastUpdated: '2026-12-13',
   features: {
     analytics,
   },
   privacy: {
     localProcessing:
-      'Supported tool inputs are processed in your browser and are not intentionally uploaded to our servers for processing.',
+      'Your browser processes your files and other inputs without uploading them to our servers. We do not sell your inputs or use them to train models.',
     technicalData:
-      'Hosting and security providers may process ordinary request information, such as IP address, browser details, timestamps, and requested URLs, to deliver and protect the site. If you contact us, we receive the information you choose to send.',
-    browserStorage: ['An analytics consent preference stored in local browser storage.'],
+      'Our hosting provider may process your IP address, browser details, request time and URL to deliver and protect the site.',
+    browserStorage: [
+      'Your browser saves your analytics choice until you change it or clear site data.',
+    ],
     serviceProviders: [
       {
         name: 'Cloudflare',
-        purpose: 'website hosting, request delivery, security, and operational infrastructure',
+        purpose: 'hosting and security',
       },
     ],
   },

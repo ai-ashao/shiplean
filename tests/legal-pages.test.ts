@@ -89,8 +89,24 @@ describe('legal page contracts', () => {
     const privacyCopy = JSON.stringify(buildLegalDocument('privacy', configured))
     const terms = buildLegalDocument('terms', configured)
     expect(privacyCopy).toContain('Analytics Provider')
+    expect(privacyCopy).toContain(configured.features.analytics.purpose)
+    expect(privacyCopy).toMatch(/only with your consent/i)
+    expect(privacyCopy).not.toContain('Analytics is off')
     expect(terms.sections.map((section) => section.id)).not.toEqual(
       expect.arrayContaining(['accounts', 'payments', 'content']),
+    )
+  })
+
+  it('omits unconfigured providers and empty lists when analytics is off', () => {
+    const minimal = {
+      ...legalProfile,
+      features: { analytics: false },
+      privacy: { ...legalProfile.privacy, browserStorage: [], serviceProviders: [] },
+    } satisfies LegalProfile
+    const privacy = buildLegalDocument('privacy', minimal)
+    expect(privacy.sections.flatMap((section) => section.items ?? [])).toEqual([])
+    expect(privacy.sections.flatMap((section) => section.paragraphs).join(' ')).toMatch(
+      /analytics is off/i,
     )
   })
 

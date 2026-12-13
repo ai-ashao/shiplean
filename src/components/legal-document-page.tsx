@@ -1,6 +1,5 @@
 import { type ReactNode, useId } from 'react'
 import { PrivacyControls } from '@/components/privacy-controls'
-import { Badge } from '@/components/ui/badge'
 import { buildLegalDocument, type LegalDocument, type LegalProfile } from '@/lib/legal'
 
 export function LegalDocumentPage({
@@ -16,14 +15,6 @@ export function LegalDocumentPage({
       data-legal-document={kind}
     >
       <header className="max-w-3xl">
-        {profile.reviewStatus === 'starter' ? (
-          <Badge
-            variant="outline"
-            className="border-[#dce8d4] bg-[#f4f8f1] font-mono text-[10px] uppercase tracking-widest text-[#5d9229]"
-          >
-            Legal / {profile.templateVersion}
-          </Badge>
-        ) : null}
         <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
           {document.title}
         </h1>
@@ -49,11 +40,7 @@ export function LegalDocumentPage({
           data-legal-review-status="starter"
           role="note"
         >
-          <strong>Starter legal template — check before launch.</strong> Update the product facts in
-          <code className="mx-1 rounded bg-amber-100 px-1 py-0.5">
-            src/modules/legal-profile.ts
-          </code>
-          and obtain appropriate legal review before changing the status to reviewed.
+          <strong>Draft.</strong> Check the details and complete a legal review before launch.
         </aside>
       ) : null}
 
@@ -106,21 +93,10 @@ export function LegalDocumentPage({
           <h2 className="text-base font-semibold text-foreground" id={analyticsPreferenceTitleId}>
             Analytics preference
           </h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Optional analytics stays off unless you choose to allow it. You can change that choice
-            here at any time.
-          </p>
           <div className="mt-4">
             <PrivacyControls />
           </div>
         </section>
-      ) : null}
-
-      {profile.reviewStatus === 'starter' ? (
-        <p className="mt-12 border-t pt-6 text-xs leading-6 text-muted-foreground">
-          This structured template is not legal advice. Product operators remain responsible for
-          keeping it accurate for their actual tools, data practices, and users.
-        </p>
       ) : null}
     </section>
   )
