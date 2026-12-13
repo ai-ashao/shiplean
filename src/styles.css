@@ -1289,19 +1289,6 @@ a {
   cursor: pointer;
 }
 
-.faq-question {
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 160ms ease;
-}
-
-.faq-question:hover,
-details[open] > .faq-question {
-  background: var(--muted-surface);
-}
 .privacy-toggle:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1530,7 +1517,7 @@ details[open] > .faq-question {
 
 /* Shared product shell. */
 .ship-header {
-  --ship-header-height: 64px;
+  --ship-header-height: 60px;
   --ship-header-gutter: 24px;
   --ship-header-max-width: 1180px;
   position: sticky;
@@ -1651,9 +1638,9 @@ details[open] > .faq-question {
   gap: 8px;
   padding: 7px 18px;
   background: var(--muted-surface);
-  color: var(--muted-foreground);
+  color: #475569;
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .preview-banner-dot {
@@ -1814,8 +1801,8 @@ details[open] > .faq-question {
   }
 
   .preview-banner {
-    align-items: flex-start;
-    font-size: 10px;
+    align-items: center;
+    font-size: 11px;
     line-height: 1.5;
   }
 

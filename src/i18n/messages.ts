@@ -40,8 +40,7 @@ export const shellMessages = {
       pricing: 'Pricing',
     },
     previewMode: 'Preview mode',
-    previewNotice:
-      'Preview environment enabled · No payment, database, or production auth service is connected',
+    previewNotice: 'Preview only · No live payments, database or sign-in',
     openDemo: 'Open demo',
     openDemoLabel: 'Open starter demo',
     languageSwitcher: 'Language switcher',
@@ -69,7 +68,7 @@ export const shellMessages = {
       pricing: '定价',
     },
     previewMode: '预览模式',
-    previewNotice: '预览环境已启用 · 不会连接付款、数据库或生产认证服务',
+    previewNotice: '预览模式 · 未接入真实支付、数据库或正式登录服务',
     openDemo: '打开演示',
     openDemoLabel: '打开模板演示',
     languageSwitcher: '语言切换',

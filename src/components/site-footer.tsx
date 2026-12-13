@@ -49,7 +49,7 @@ export function SiteFooter({
 
   return (
     <footer className="bg-muted text-muted-foreground" data-site-footer>
-      <div className="mx-auto w-full max-w-[1180px] px-6 py-10 sm:py-12">
+      <div className="mx-auto w-full max-w-[1180px] px-5 py-6 sm:px-6 sm:py-7">
         {toolGroups.length > 0 ? (
           <div
             className="grid gap-x-10 gap-y-9 pb-12 sm:grid-cols-2 lg:grid-cols-4"
@@ -84,15 +84,18 @@ export function SiteFooter({
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 text-[13px] md:flex-row md:items-center md:justify-between">
           <p className="m-0">
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3" data-footer-secondary-links>
+          <div
+            className="grid grid-cols-2 items-center gap-x-5 gap-y-1 sm:flex sm:flex-wrap"
+            data-footer-secondary-links
+          >
             {[...standardSecondaryLinks, ...customLinks].map((link) => (
               <a
-                className="transition-colors hover:text-foreground focus-visible:text-foreground"
+                className="inline-flex min-h-8 items-center transition-colors hover:text-foreground focus-visible:text-foreground"
                 href={link.href}
                 key={link.id}
               >

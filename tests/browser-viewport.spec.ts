@@ -10,7 +10,7 @@ const fixtures = [
   {
     name: 'text',
     path: '/tool-reference',
-    completion: ['Character count', 'Word count', 'Instant local result'],
+    completion: ['Characters', 'Without spaces', 'Words'],
   },
   {
     name: 'upload',
@@ -57,7 +57,8 @@ for (const viewport of viewports) {
     await expect(trigger).toBeFocused()
 
     await trigger.click()
-    await page.getByRole('heading', { level: 1 }).click()
+    // The open menu covers the center of a single-line heading on small screens.
+    await page.getByRole('heading', { level: 1 }).click({ position: { x: 8, y: 8 } })
     await expect(choices).toBeHidden()
     await trigger.click()
     await chinese.click()
@@ -89,6 +90,14 @@ for (const viewport of viewports) {
       await expect(home).toBeVisible()
       await expect(home.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(page.locator('[data-site-header] [data-header-cta]')).toHaveCount(1)
+      const task = home.getByRole('checkbox').nth(2)
+      await expect(home.getByRole('status')).toContainText('2 / 4')
+      await expect(task).toBeEnabled()
+      await task.press('Space')
+      await expect(home.getByRole('status')).toContainText('3 / 4')
+      await home.getByRole('button', { name: 'Reset demo' }).click()
+      await expect(task).not.toBeChecked()
+      await expect(home.getByRole('status')).toContainText('2 / 4')
     } else {
       const home = page.locator('[data-product-mode-home="tool"]')
       await expect(home).toBeVisible()
@@ -129,10 +138,18 @@ for (const fixture of fixtures) {
 
       const valueSignals = page.locator('[data-tool-value-signals]')
       await expectInsideViewport(valueSignals, viewport.height)
-      await expect(valueSignals).toContainText('Free')
-      await expect(valueSignals).toContainText('Online')
-      await expect(valueSignals).toContainText('No installation')
-      await expect(valueSignals).toContainText('No signup')
+      if (fixture.name === 'text') {
+        await expect(page.locator('[data-tool-description]')).toContainText('online for free')
+        await expect(page.locator('[data-tool-description]')).toContainText(
+          'No installation or signup required',
+        )
+        await expect(valueSignals).toContainText('Your text stays in this browser')
+      } else {
+        await expect(valueSignals).toContainText('Free')
+        await expect(valueSignals).toContainText('Online')
+        await expect(valueSignals).toContainText('No installation')
+        await expect(valueSignals).toContainText('No signup')
+      }
 
       const completion = page.locator('[data-tool-completion]')
       await expectInsideViewport(completion, viewport.height)
@@ -154,6 +171,23 @@ for (const fixture of fixtures) {
       await expect(primaryAction).toBeFocused()
 
       if (fixture.name === 'text') {
+        const input = page.getByRole('textbox', { name: 'Plain text' })
+        const results = completion.locator('strong')
+        await primaryAction.press('Enter')
+        await expect(input).toBeFocused()
+        await expect(input).not.toHaveValue('')
+        await input.fill('Hello world')
+        await expect(results).toHaveText(['11', '10', '2'])
+        await page.getByRole('button', { name: 'Clear', exact: true }).click()
+        await expect(results).toHaveText(['0', '0', '0'])
+        await page.getByRole('button', { name: 'Undo clear' }).click()
+        await expect(input).toHaveValue('Hello world')
+        await expect(results).toHaveText(['11', '10', '2'])
+        const question = page.locator('main summary').first()
+        await question.press('Enter')
+        await expect(page.locator('main details[open]')).toContainText('Hi there!')
+        await question.press('Enter')
+        await input.focus()
         const labelBox = await page
           .locator('[data-reference-tool] [data-slot="field-label"]')
           .boundingBox()

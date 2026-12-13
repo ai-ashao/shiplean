@@ -1,5 +1,7 @@
 import type { Locale } from './config'
 
+type Questions = ReadonlyArray<{ question: string; answer: string }>
+
 type ProductHomeMessages = {
   meta: {
     saasTitle: string
@@ -10,251 +12,166 @@ type ProductHomeMessages = {
   saas: {
     title: string
     description: string
+    progress: string
+    checklist: string
+    complete: string
+    reset: string
+    tasks: ReadonlyArray<readonly [string, string]>
     primary: string
-    secondary: string
-    previewTitle: string
-    previewDescription: string
-    previewItems: ReadonlyArray<readonly [string, string]>
-    benefitsTitle: string
-    benefits: ReadonlyArray<readonly [string, string]>
-    workflowTitle: string
-    workflow: ReadonlyArray<readonly [string, string]>
-    pricingTitle: string
-    pricingBody: string
     pricingAction: string
     faqTitle: string
-    faqs: ReadonlyArray<readonly [string, string]>
-    finalTitle: string
-    finalBody: string
+    faqs: Questions
   }
   tool: {
-    eyebrow: string
     title: string
     description: string
-    toolHeading: string
-    toolDescription: string
     inputLabel: string
-    inputDescription: string
     placeholder: string
-    action: string
-    characters: string
-    words: string
-    constraints: ReadonlyArray<string>
-    completion: ReadonlyArray<string>
-    capabilitiesTitle: string
-    capabilities: ReadonlyArray<readonly [string, string, string]>
+    sample: string
+    trySample: string
+    clear: string
+    undo: string
+    privacy: string
+    metrics: [string, string, string]
     faqTitle: string
-    faqs: ReadonlyArray<readonly [string, string]>
-    valueLabels: {
-      free: string
-      online: string
-      noInstallation: string
-      noSignup: string
-      browserBased: string
-      localProcessing: string
-      noWatermark: string
-    }
+    faqs: Questions
   }
 }
 
 export const productHomeMessages = {
   en: {
     meta: {
-      saasTitle: 'Focused SaaS Starter',
+      saasTitle: 'SaaS Starter – Product Launch Checklist',
       saasDescription:
-        'A neutral SaaS starter homepage with a clear value proposition, product preview, workflow, pricing entry, and conversion path.',
+        'Try an interactive SaaS launch checklist. Track the steps from defining a user task to testing the complete workflow.',
       toolTitle: 'Text Length Checker - Free Online Tool',
       toolDescription:
         'Free online text length checker for counting characters and words. No installation or signup required.',
     },
     saas: {
-      title: 'Turn one clear workflow into a product people can use.',
-      description:
-        'This is the neutral SaaS homepage shipped with the template. Replace the starter copy, preview, pricing, and conversion path with the real product before launch.',
-      primary: 'Open starter app',
-      secondary: 'See how it works',
-      previewTitle: 'Product preview',
-      previewDescription: 'A small surface that shows the product before asking for commitment.',
-      previewItems: [
-        ['Workspace', 'One primary job stays obvious.'],
-        ['Activity', 'Recent progress is easy to scan.'],
-        ['Status', 'Important state is visible without digging.'],
+      title: 'Plan your SaaS launch',
+      description: 'Check off each task to see what’s ready and what still needs work.',
+      progress: 'Launch progress',
+      checklist: 'Sample checklist',
+      complete: 'tasks complete',
+      reset: 'Reset demo',
+      tasks: [
+        ['Define the first task', 'Choose one user and the result they need.'],
+        ['Build the workflow', 'Connect the starting point to a usable result.'],
+        ['Test on mobile', 'Try the full task on a small screen, including error recovery.'],
+        ['Check the release', 'Verify links, settings and the production build.'],
       ],
-      benefitsTitle: 'Explain the value before listing implementation details.',
-      benefits: [
-        ['Clear first job', 'Lead with the user outcome the product exists to deliver.'],
-        [
-          'Visible product',
-          'Show the core workflow or interface instead of relying on abstract claims.',
-        ],
-        ['One next step', 'Give the visitor a primary action that matches the product stage.'],
-      ],
-      workflowTitle: 'Keep the first product journey short enough to understand.',
-      workflow: [
-        ['Start', 'The user enters through one obvious product promise.'],
-        ['Complete', 'The product guides the user through the smallest useful workflow.'],
-        ['Return', 'The user sees a reason to come back, continue, or upgrade.'],
-      ],
-      pricingTitle: 'Pricing belongs to the product, not to the template vendor.',
-      pricingBody:
-        'The included pricing route is now neutral starter content. Replace plans, entitlements, and billing integration with the real SaaS model.',
-      pricingAction: 'View starter pricing',
-      faqTitle: 'Starter questions',
+      primary: 'Open dashboard',
+      pricingAction: 'Sample plans',
+      faqTitle: 'About the demo',
       faqs: [
-        [
-          'Is this the ShipLean website?',
-          'No. The ShipLean marketing website lives in the separate shiplean-site repository. This runtime is only the product template.',
-        ],
-        [
-          'Do I have to keep this layout?',
-          'No. Keep the quality contracts, but replace the product composition when the real SaaS needs a different layout.',
-        ],
-        [
-          'Are payments and production auth already connected?',
-          'No. The starter keeps those production integrations explicit and unconfigured until the product actually needs them.',
-        ],
+        {
+          question: 'Will my progress be saved?',
+          answer:
+            'Changes stay on this page. Reload it or select Reset demo to restore the sample checklist.',
+        },
+        {
+          question: 'Does checking a task run a test?',
+          answer:
+            'You mark each task yourself. The progress indicator reflects your selections and does not check or publish a project.',
+        },
       ],
-      finalTitle: 'Replace the starter with one real promise and one real workflow.',
-      finalBody:
-        'Set the brand, keep product.mode as SaaS, then adapt this surface around the first user and first job.',
     },
     tool: {
-      eyebrow: 'FREE ONLINE TOOL',
       title: 'Text Length Checker',
       description:
-        'Count characters and words online for free. No installation or signup required.',
-      toolHeading: 'Check text length',
-      toolDescription: 'Paste text below. Everything runs in this browser tab.',
-      inputLabel: 'Text',
-      inputDescription: 'Spaces and punctuation count toward the character total.',
-      placeholder: 'Type or paste text here',
-      action: 'Count text',
-      characters: 'characters',
-      words: 'words',
-      constraints: ['Plain text input'],
-      completion: ['Character count', 'Word count', 'Instant local result'],
-      capabilitiesTitle: 'Capabilities',
-      capabilities: [
-        [
-          'characters',
-          'Count characters',
-          'Measure the exact number of characters in the current text.',
-        ],
-        [
-          'words',
-          'Count words',
-          'Count whitespace-separated words without sending the text to a server.',
-        ],
-        ['local', 'Keep text local', 'Use browser state without submitting the text to a backend.'],
-      ],
-      faqTitle: 'Tool FAQ',
+        'Count words and characters online for free. No installation or signup required.',
+      inputLabel: 'Plain text',
+      placeholder: 'Type or paste your text here…',
+      sample: 'A short sentence can say a lot.\nTry editing this one.',
+      trySample: 'Try sample',
+      clear: 'Clear',
+      undo: 'Undo clear',
+      privacy: 'Your text stays in this browser.',
+      metrics: ['Characters', 'Without spaces', 'Words'],
+      faqTitle: 'How the count works',
       faqs: [
-        ['Is this tool free?', 'Yes. The starter tool does not require an account or payment.'],
-        [
-          'Does the text leave the browser?',
-          'No. The reference interaction uses local browser state.',
-        ],
+        {
+          question: 'What counts as a character?',
+          answer:
+            'The first total includes spaces, line breaks and punctuation. The second excludes all whitespace. For example, “Hi there!” has 9 characters, or 8 without spaces.',
+        },
+        {
+          question: 'How are words counted?',
+          answer:
+            'Spaces, tabs and line breaks separate words. Extra spaces do not add words. A hyphenated term or a string of Chinese characters with no spaces counts as one word.',
+        },
+        {
+          question: 'Why might another app show a different total?',
+          answer:
+            'This counter counts Unicode code points. An emoji with a skin tone or a letter with a separate accent can contain more than one code point, even if it looks like one symbol.',
+        },
       ],
-      valueLabels: {
-        free: 'Free',
-        online: 'Online',
-        noInstallation: 'No installation',
-        noSignup: 'No signup',
-        browserBased: 'Browser-based',
-        localProcessing: 'Data stays in your browser',
-        noWatermark: 'No watermark',
-      },
     },
   },
   'zh-CN': {
     meta: {
-      saasTitle: '聚焦型 SaaS 模板',
-      saasDescription:
-        '一个中性的 SaaS 模板首页，包含清晰价值主张、产品预览、工作流、定价入口和转化路径。',
+      saasTitle: 'SaaS 模板 · 产品上线清单',
+      saasDescription: '试用交互式 SaaS 上线清单，从明确用户任务到验证完整流程，逐项查看准备进度。',
       toolTitle: '文本长度统计 - 免费在线工具',
       toolDescription: '免费在线统计文本字符数和单词数，无需安装，也无需注册。',
     },
     saas: {
-      title: '把一个清晰工作流，做成用户真正能使用的产品。',
-      description:
-        '这是模板自带的中性 SaaS 首页，不是 ShipLean 官网。上线前应替换成真实产品的文案、产品预览、定价和转化路径。',
-      primary: '打开模板应用',
-      secondary: '查看工作流程',
-      previewTitle: '产品预览',
-      previewDescription: '先让用户看到产品，再要求用户做出承诺。',
-      previewItems: [
-        ['工作区', '一个核心任务始终足够明显。'],
-        ['动态', '最近进展可以快速扫一眼。'],
-        ['状态', '重要状态无需层层查找。'],
+      title: 'SaaS 产品上线清单',
+      description: '逐项勾选已完成的任务，看看上线前还需要准备什么。',
+      progress: '准备进度',
+      checklist: '示例清单',
+      complete: '项已完成',
+      reset: '重置示例',
+      tasks: [
+        ['明确首个任务', '选定一类用户，明确他们需要的结果。'],
+        ['打通操作流程', '确保用户从入口开始就能完成任务并拿到结果。'],
+        ['测试手机体验', '在小屏幕上走完流程，检查出错后能否继续。'],
+        ['检查发布版本', '核对链接、配置和正式构建产物。'],
       ],
-      benefitsTitle: '先解释产品价值，再罗列实现细节。',
-      benefits: [
-        ['首个任务清晰', '先说明这个产品要帮用户完成什么。'],
-        ['产品可见', '展示核心工作流或界面，而不是只写抽象功能。'],
-        ['下一步唯一', '给用户一个符合当前产品阶段的主要行动。'],
-      ],
-      workflowTitle: '首个产品旅程应该短到一眼就能理解。',
-      workflow: [
-        ['开始', '用户从一个明确的产品承诺进入。'],
-        ['完成', '产品引导用户完成最小但有价值的工作流。'],
-        ['回来', '用户能看到继续使用、返回或升级的理由。'],
-      ],
-      pricingTitle: '定价属于你的产品，不属于模板供应商。',
-      pricingBody:
-        '模板里的 Pricing 路由现在只保留中性示例。上线前应替换真实套餐、权益和支付集成。',
-      pricingAction: '查看模板定价',
-      faqTitle: '模板常见问题',
+      primary: '体验演示工作台',
+      pricingAction: '查看示例套餐',
+      faqTitle: '关于这个示例',
       faqs: [
-        [
-          '这是 ShipLean官网吗？',
-          '不是。ShipLean 官网位于独立的 shiplean-site 仓库，这里只是产品模板运行时。',
-        ],
-        [
-          '必须保留这套布局吗？',
-          '不需要。保留质量契约即可，真实 SaaS 可以按产品需要重新组织页面。',
-        ],
-        [
-          '支付和生产认证已经接好了吗？',
-          '没有。模板会明确保留这些生产集成边界，只有产品真实需要时再接入。',
-        ],
+        {
+          question: '会保存我的进度吗？',
+          answer: '进度只在当前页面有效。刷新页面或点击「重置示例」即可恢复初始清单。',
+        },
+        {
+          question: '勾选任务会自动执行测试吗？',
+          answer: '各项任务由你手动确认。进度只反映勾选情况，系统不会检查或发布项目。',
+        },
       ],
-      finalTitle: '把模板替换成一个真实承诺和一个真实工作流。',
-      finalBody: '设置品牌，保留 SaaS 模式，再围绕第一个用户和第一个任务改造首页。',
     },
     tool: {
-      eyebrow: '免费在线工具',
       title: '文本长度统计',
-      description: '免费在线统计字符数和单词数，无需安装，也无需注册。',
-      toolHeading: '统计文本长度',
-      toolDescription: '在下面粘贴文本，所有处理都在当前浏览器标签页完成。',
-      inputLabel: '文本',
-      inputDescription: '空格和标点也会计入字符数。',
-      placeholder: '输入或粘贴文本',
-      action: '统计文本',
-      characters: '个字符',
-      words: '个单词',
-      constraints: ['纯文本输入'],
-      completion: ['字符统计', '单词统计', '浏览器本地即时结果'],
-      capabilitiesTitle: '能力',
-      capabilities: [
-        ['characters', '统计字符', '精确统计当前文本的字符数量。'],
-        ['words', '统计单词', '按空白字符分隔统计单词，不需要上传文本。'],
-        ['local', '文本留在本地', '使用浏览器状态完成统计，不把文本提交到后端。'],
-      ],
-      faqTitle: '工具常见问题',
+      description: '免费在线统计字符数和单词数，无需安装或注册。',
+      inputLabel: '纯文本',
+      placeholder: '在此输入或粘贴文本…',
+      sample: '从一句话开始。\n试试编辑这段文字。',
+      trySample: '试用示例',
+      clear: '清空',
+      undo: '撤销清空',
+      privacy: '文本仅在当前浏览器内处理。',
+      metrics: ['字符数', '不含空白', '单词数'],
+      faqTitle: '统计规则',
       faqs: [
-        ['这个工具免费吗？', '是。模板工具不需要账号，也不需要付费。'],
-        ['文本会离开浏览器吗？', '不会。这个示例只使用浏览器本地状态。'],
+        {
+          question: '哪些内容计入字符数？',
+          answer:
+            '字符总数包含空格、换行和标点。第二项会排除所有空白字符。例如「你好 世界！」共 6 个字符，去掉空格后为 5 个。',
+        },
+        {
+          question: '中文如何统计单词数？',
+          answer:
+            '单词按空格、制表符和换行分隔，连续多个空格不会增加单词数。一段没有空格的中文会计为一个单词。查看中文篇幅时，建议参考字符数。',
+        },
+        {
+          question: '为什么和其他软件的统计结果不同？',
+          answer:
+            '这里按 Unicode 码点统计。带肤色的表情或带组合重音的字母，虽然看起来只有一个符号，却可能包含多个码点。',
+        },
       ],
-      valueLabels: {
-        free: '免费',
-        online: '在线',
-        noInstallation: '无需安装',
-        noSignup: '无需注册',
-        browserBased: '浏览器运行',
-        localProcessing: '数据保留在浏览器',
-        noWatermark: '无水印',
-      },
     },
   },
 } satisfies Record<Locale, ProductHomeMessages>

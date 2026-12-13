@@ -11,7 +11,9 @@ The starter uses a white canvas and a clear reading order across its SaaS and To
 - Keep neutral 1px boundaries where they distinguish fields, upload zones, and table cells. Use visible hover, open, and keyboard focus states on interactive surfaces.
 - The compact sticky header uses a white surface. Mobile keeps the brand, locale switch when available, and the mode's primary action within reach. The footer uses a muted fill to mark the end of the page.
 - A globe button opens the language choices on pages with translated equivalents. Language names use their own languages, and a check identifies the current language.
-- The SaaS homepage centers its introduction and actions above one softly filled product preview. Outcomes and workflow steps use open layouts. The Tool homepage follows a compact centered introduction immediately with the working surface and its constraints.
+- The SaaS homepage centers a short introduction above one interactive preview. The launch checklist pairs a navy progress panel with a white task list. The mobile layout stacks them. Demo progress resets on reload. Keep dashboard and pricing actions together below the preview.
+- The Tool homepage centers its task title and subtitle above one editor. Put live results next to the input. When the tool already presents its input constraints, value signals and completion highlights, use the in-tool summary placement to avoid repeating them.
+- The shared home content column is 832px wide on desktop. Use emerald for completion and the main result, with text labels for every state. FAQ rows use native disclosure with a visible focus indicator.
 - Compact labels and metadata may use small type; body copy, instructions, and mobile inputs must remain comfortably readable. Large type is reserved for the public value proposition or the page's primary result.
 - Inter and DM Mono remain bundled target-owned typography assets.
 - The product preview and working tool provide the visual focus of their respective homepages.

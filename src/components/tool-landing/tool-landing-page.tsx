@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { LandingFaq } from '@/components/landing-faq'
 import { defaultLocale } from '@/i18n/config'
 import { resolveRelatedTools, type ToolRegistryItem } from '@/lib/tool-registry'
 import { ToolCompletionSummary } from './completion-summary'
@@ -11,9 +12,12 @@ export function ToolLandingPage({
   config,
   tool,
   registry = [],
+  summaryPlacement = 'below-tool',
 }: Readonly<{
   config: ToolLandingConfig
   tool: ReactNode
+  /** Use in-tool only when the work surface already displays constraints, values and results. */
+  summaryPlacement?: 'below-tool' | 'in-tool'
   registry?: ReadonlyArray<ToolRegistryItem>
 }>) {
   const breadcrumbs = config.breadcrumbs ?? []
@@ -41,9 +45,9 @@ export function ToolLandingPage({
       : undefined)
 
   return (
-    <article className="pb-16 sm:pb-20" data-tool-landing-version={config.version}>
+    <article className="pb-12 sm:pb-16" data-tool-landing-version={config.version}>
       <section
-        className="mx-auto w-full max-w-5xl px-4 pb-7 pt-5 sm:px-6 sm:pt-7"
+        className="mx-auto w-full max-w-5xl px-4 pb-4 pt-5 sm:px-6 sm:pt-7"
         data-tool-first-viewport
       >
         {breadcrumbs.length > 1 ? (
@@ -77,14 +81,14 @@ export function ToolLandingPage({
           ) : null}
 
           <h1
-            className="mt-2 text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+            className="mt-2 text-balance text-3xl font-bold tracking-[-0.035em] sm:text-[40px] sm:leading-tight"
             data-tool-title
           >
             {config.hero.title}
           </h1>
 
           <p
-            className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground"
+            className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-6 text-slate-600 sm:text-base"
             data-tool-description
           >
             {config.hero.description}
@@ -95,21 +99,25 @@ export function ToolLandingPage({
           {tool}
         </div>
 
-        <ToolConstraintsSummary
-          ariaLabel={config.a11y?.constraintsLabel}
-          constraints={config.constraints}
-        />
+        {summaryPlacement === 'below-tool' && (
+          <>
+            <ToolConstraintsSummary
+              ariaLabel={config.a11y?.constraintsLabel}
+              constraints={config.constraints}
+            />
 
-        <ToolValueSignals
-          ariaLabel={config.a11y?.valueSignalsLabel}
-          experience={config.experience}
-          labels={config.valueLabels}
-        />
+            <ToolValueSignals
+              ariaLabel={config.a11y?.valueSignalsLabel}
+              experience={config.experience}
+              labels={config.valueLabels}
+            />
 
-        <ToolCompletionSummary
-          ariaLabel={config.a11y?.completionLabel}
-          completion={config.completion}
-        />
+            <ToolCompletionSummary
+              ariaLabel={config.a11y?.completionLabel}
+              completion={config.completion}
+            />
+          </>
+        )}
       </section>
 
       {related.length > 0 && config.relatedTools ? (
@@ -139,19 +147,9 @@ export function ToolLandingPage({
       <HelpfulGuidance blocks={config.helpfulGuidance} />
 
       {config.faq?.items.length ? (
-        <section className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-          <h2 className="text-center text-2xl font-semibold tracking-tight">{config.faq.title}</h2>
-          <div className="mt-5 space-y-2">
-            {config.faq.items.map((item) => (
-              <details key={item.question}>
-                <summary className="faq-question">{item.question}</summary>
-                <p className="max-w-3xl px-3 pt-2 pb-3 leading-7 text-muted-foreground">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <div className="pt-6 sm:pt-8">
+          <LandingFaq title={config.faq.title} items={config.faq.items} />
+        </div>
       ) : null}
 
       {config.seoContent?.map((block) => (

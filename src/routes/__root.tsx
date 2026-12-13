@@ -13,6 +13,7 @@ import { type Locale, localeConfig, localeFromPathname } from '@/i18n/config'
 import { shellMessages } from '@/i18n/messages'
 import { localizedPathOrDefault } from '@/i18n/routes'
 import { publicEnv } from '@/lib/config/env'
+import { sandboxUiAvailable } from '@/lib/config/runtime'
 import { productConfig, surfaceModeForPath } from '@/lib/product-config'
 import { site } from '@/lib/site'
 import {
@@ -74,7 +75,9 @@ function RootComponent() {
             ))}
           </nav>
           <div className="ship-header-actions">
-            {headerCta?.label && headerCta.href ? (
+            {headerCta?.label &&
+            headerCta.href &&
+            (headerCta.href !== '/login' || sandboxUiAvailable) ? (
               <Button asChild size="sm" data-header-cta>
                 <a href={headerCta.href}>{headerCta.label}</a>
               </Button>
