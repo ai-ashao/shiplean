@@ -23,6 +23,12 @@ Variables prefixed with `VITE_` can be exposed to browser code. Never store secr
 
 `src/lib/config/env.ts` validates public values when the application starts. Invalid URLs and malformed GA4 IDs fail early instead of silently generating broken metadata.
 
+## AdSense-compatible CSP
+
+`VITE_ADSENSE_CSP` defaults to `false`. Set it to `true` at build time for per-request script nonces and Google ad resource origins. The policy alone makes no ad requests. It does not set a publisher ID or grant consent.
+
+Use `useRouter().options.ssr?.nonce` on any new server-rendered script, including the AdSense loader and inline initialization. TanStack supplies the nonce for its own scripts. Keep nonce-bearing HTML out of shared caches. Before enabling ads, verify consent, disclosures and the actual ad formats against the [Google CSP guidance](https://support.google.com/adsense/answer/16283098?hl=en). This configuration keeps eval disabled and limits non-script resources to specific origins. Recheck the browser console when Google changes its resource hosts.
+
 ## Server-only variables
 
 | Variable | Default or example | Effect |

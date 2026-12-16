@@ -255,3 +255,49 @@ for (const legalFixture of legalDocuments) {
     })
   }
 }
+
+test('AdSense CSP isolates documents and permits the nonce-bearing loader without serving ads', async ({
+  page,
+  request,
+}) => {
+  const loader = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+  let loads = 0
+  await page.route(`${loader}*`, (route) => {
+    loads++
+    return route.fulfill({
+      contentType: 'application/javascript',
+      headers: { 'access-control-allow-origin': '*' },
+      body: 'document.documentElement.dataset.testLoader = "loaded"',
+    })
+  })
+
+  const [response, other] = await Promise.all([page.goto('/'), request.get('/')])
+  const csp = response?.headers()['content-security-policy'] ?? ''
+  const nonce = csp.match(/'nonce-([a-zA-Z0-9+/]{24})'/)?.[1]
+  if (!nonce) throw new Error('Expected a random document nonce')
+  expect(csp).toContain("'strict-dynamic'")
+  expect(csp).toContain("frame-ancestors 'none'")
+  expect(csp).toContain("object-src 'none'")
+  expect(csp).not.toContain("'unsafe-eval'")
+  expect(response?.headers()['cache-control']).toContain('no-store')
+  expect(other.headers()['content-security-policy']).toContain("'nonce-")
+  expect(other.headers()['content-security-policy']).not.toContain(nonce)
+  const scripts = await page.locator('script').evaluateAll((nodes) => nodes.map((s) => s.nonce))
+  expect(scripts.length).toBeGreaterThan(0)
+  expect(new Set(scripts)).toEqual(new Set([nonce]))
+  expect(loads).toBe(0)
+
+  // Use parser-inserted tags to check both the trusted loader and untrusted inline code.
+  await page.route('**/csp-test', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      headers: { 'content-security-policy': csp },
+      body: `<!doctype html><script>document.title = "unexpected"</script>
+        <script nonce="${nonce}" crossorigin="anonymous" src="${loader}"></script>`,
+    }),
+  )
+  await page.goto('/csp-test')
+  expect(loads).toBe(1)
+  await expect(page.locator('html')).toHaveAttribute('data-test-loader', 'loaded')
+  await expect(page).toHaveTitle('')
+})

@@ -12,7 +12,7 @@ export default defineConfig({
   },
   webServer: {
     command:
-      'VITE_SITE_URL=http://127.0.0.1:4174 pnpm exec vite --host 127.0.0.1 --port 4174 --strictPort',
+      'VITE_ADSENSE_CSP=true VITE_SITE_URL=http://127.0.0.1:4174 pnpm exec vite --host 127.0.0.1 --port 4174 --strictPort',
     url: 'http://127.0.0.1:4174/api/health',
     reuseExistingServer: false,
   },

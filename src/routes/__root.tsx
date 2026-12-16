@@ -3,6 +3,7 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useRouter,
   useRouterState,
 } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
@@ -155,6 +156,7 @@ function Brand({ locale }: Readonly<{ locale: Locale }>) {
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const nonce = useRouter().options.ssr?.nonce
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const locale = localeFromPathname(pathname)
   const structuredData = {
@@ -171,7 +173,9 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <HeadContent />
       </head>
       <body>
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        <script nonce={nonce} suppressHydrationWarning={!!nonce} type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
         {children}
         <Scripts />
       </body>
